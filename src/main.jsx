@@ -1,6 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom";
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { createBrowserRouter, RouterProvider, Navigate } from "react-router-dom";
 import Home from "./pages";
 import ContactPage from "./pages/contactpages";
 import Faq from "./pages/faq";
@@ -18,15 +18,13 @@ import Jenjangofl26 from "./pages/low/2026/jenjangofl26";
 import ListNews from "./pages/news/listnews";
 
 import HomeRegist from "./pages/registration/homeregist";
-import HomeIndo from "./pages/registration/homeindo";
-import HomeInter from "./pages/registration/homeinter";
-import IndonesiaOnline from "./pages/registration/indo-online";
-import IndonesiaOffline from "./pages/registration/indo-offline";
-import InternationalOnline from "./pages/registration/inter-online";
-import InternationalOffline from "./pages/registration/inter-offline";
 import Thankyou from "./pages/registration/thankyou";
 import Cert2026 from "./pages/certificate/cert2026";
 
+/*
+ * Formulir Google Apps Script lama (/homeindo, /homeinter, /indoonline, …)
+ * dialihkan ke /homeregist: pendaftaran kini lewat formulir dasbor IYSA.
+ */
 const router = createBrowserRouter([
   {
     path: "/",
@@ -94,27 +92,27 @@ const router = createBrowserRouter([
   },
   {
     path: "/homeindo",
-    element: <HomeIndo />
+    element: <Navigate to="/homeregist" replace />
   },
   {
     path: "/homeinter",
-    element: <HomeInter />
+    element: <Navigate to="/homeregist" replace />
   },
   {
     path: "/indoonline",
-    element: <IndonesiaOnline />
+    element: <Navigate to="/homeregist" replace />
   },
   {
     path: "/indooffline",
-    element: <IndonesiaOffline />
+    element: <Navigate to="/homeregist" replace />
   },
   {
     path: "/interonline",
-    element: <InternationalOnline />
+    element: <Navigate to="/homeregist" replace />
   },
   {
     path: "/interoffline",
-    element: <InternationalOffline />
+    element: <Navigate to="/homeregist" replace />
   },
   {
     path: "/thankyou",

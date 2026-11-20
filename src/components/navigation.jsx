@@ -1,8 +1,12 @@
 import React, { useEffect, useState } from "react";
 import "../assets/css/styles.css";
+import { usePendaftaran, SERI } from "../lib/pendaftaran";
 
 function Navigation() {
   const [isSticky, setIsSticky] = useState(false);
+  /* Guidebook + pendaftaran mengikuti dasbor IYSA (2026-11-20). */
+  const { identitas, keadaan, guidebook } = usePendaftaran();
+  const tahun = identitas?.tahun ?? "2027";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -84,6 +88,36 @@ function Navigation() {
                 <div className="flex-grow-1">
                   <a href="/" className="d-inline-block customNav">
                     Home
+                  </a>
+                  {keadaan === "buka" && (
+                    <a href="/homeregist" className="d-inline-block customNav">
+                      Registration
+                    </a>
+                  )}
+                  <a className="dropdown d-inline-block">
+                    <button
+                      className="btn btn-secondary dropdown-toggle customNav"
+                      type="button"
+                      data-bs-toggle="dropdown"
+                      aria-haspopup="true"
+                      aria-expanded="false"
+                    >
+                      Guidebook
+                    </button>
+                    <div className="dropdown-menu">
+                      {guidebook ? (
+                        <a href={guidebook.url} target="_blank" rel="noreferrer" data-iysa-panduan={SERI} className="dropdown-item">
+                          Guidebook WECC {tahun}
+                        </a>
+                      ) : (
+                        <span className="dropdown-item disabled">Guidebook WECC {tahun} (coming soon)</span>
+                      )}
+                      {identitas && (
+                        <a href="#terms" data-iysa-panduan={SERI} data-iysa-panduan-jenis="tnc" className="dropdown-item">
+                          Terms &amp; Conditions
+                        </a>
+                      )}
+                    </div>
                   </a>
                   <a href="/lowtahun" className="d-inline-block customNav">
                     List of Winners
